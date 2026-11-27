@@ -1,5 +1,13 @@
 # 火山方舟 Seedream / Seedance MCP 服务
 
+> **本仓库为 [nsmao-com/seedream-mcp](https://github.com/nsmao-com/seedream-mcp) 的修改版**，改动：
+> - 启动日志改走 stderr、dotenv 静默，避免污染 stdio 协议（原版 Claude Code 等客户端解析会出错）
+> - 默认模型可用环境变量 `SEEDREAM_MODEL` 覆盖；模型白名单加入 `doubao-seedream-5-0-flash-260915`、`5-5-261028`、`5-0-pro-260628`、`4-0-20260415`
+> - 5.0-flash 不支持 `sequential_image_generation`，带参考图时自动不传
+> - 新增 `run-server.sh`：从 `ARK_API_KEY` 或 `ARK_KEY_FILE` 读 key，默认模型 5.0-flash
+>
+> 安装：`npm ci && npm run build`；Claude Code 注册：`claude mcp add -s user seedream /path/to/seedream-mcp/run-server.sh`
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-blue.svg)](https://www.typescriptlang.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.4.0-green.svg)](https://modelcontextprotocol.io/)

@@ -8,9 +8,13 @@ import * as dotenv from "dotenv";
 import * as fs from "fs";
 import { createServer as createHttpServer, IncomingMessage, ServerResponse } from "node:http";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const SUPPORTED_SEEDREAM_MODELS = [
+  "doubao-seedream-5-0-flash-260915",
+  "doubao-seedream-5-5-261028",
+  "doubao-seedream-5-0-pro-260628",
+  "doubao-seedream-4-0-20260415",
   "doubao-seedream-5-0-lite-260128",
   "doubao-seedream-5-0-260128",
   "doubao-seedream-4-5-251128",
@@ -18,7 +22,7 @@ const SUPPORTED_SEEDREAM_MODELS = [
 ] as const;
 type SeedreamModelId = typeof SUPPORTED_SEEDREAM_MODELS[number];
 
-const DEFAULT_SEEDREAM_MODEL_NAME: SeedreamModelId = "doubao-seedream-5-0-lite-260128";
+const DEFAULT_SEEDREAM_MODEL_NAME = (process.env.SEEDREAM_MODEL || "doubao-seedream-5-0-lite-260128") as SeedreamModelId;
 const SEEDREAM_ENDPOINT = "https://ark.cn-beijing.volces.com/api/v3/images/generations";
 const CONTENT_GENERATION_TASKS_ENDPOINT = "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks";
 const ARK_API_KEY = process.env.ARK_API_KEY;
@@ -37,8 +41,8 @@ const SUPPORTED_SEEDANCE_VIDEO_MODELS = [
 type SeedanceVideoModelId = typeof SUPPORTED_SEEDANCE_VIDEO_MODELS[number];
 const DEFAULT_SEEDANCE_VIDEO_MODEL: SeedanceVideoModelId = "doubao-seedance-1-5-pro-251215";
 
-console.log("🔍 MCP服务器启动 - Ark配置检查:");
-console.log("   ARK_API_KEY:", ARK_API_KEY ? "✅ 已设置" : "❌ 未设置");
+console.error("🔍 MCP服务器启动 - Ark配置检查:");
+console.error("   ARK_API_KEY:", ARK_API_KEY ? "✅ 已设置" : "❌ 未设置");
 
 function textResult(text: string) {
   return { content: [{ type: "text" as const, text }] };
@@ -110,7 +114,10 @@ async function callSeedreamAPI(options: SeedreamRequestOptions): Promise<string[
 
     if (options.image && options.image.length > 0) {
       reqBody.image = options.image;
-      reqBody.sequential_image_generation = "auto";
+      // flash 不支持 sequential_image_generation（传了会 InvalidParameter）
+      if (!String(reqBody.model).includes("flash")) {
+        reqBody.sequential_image_generation = "auto";
+      }
     }
 
     const response = await fetch(SEEDREAM_ENDPOINT, {
