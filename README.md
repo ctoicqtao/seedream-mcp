@@ -6,7 +6,14 @@
 > - 5.0-flash 不支持 `sequential_image_generation`，带参考图时自动不传
 > - 新增 `run-server.sh`：从 `ARK_API_KEY` 或 `ARK_KEY_FILE` 读 key，默认模型 5.0-flash
 >
-> 安装：`npm ci && npm run build`；Claude Code 注册：`claude mcp add -s user seedream /path/to/seedream-mcp/run-server.sh`
+>
+> **npm 安装即用**（无需克隆）：
+> ```bash
+> claude mcp add -s user seedream -e ARK_API_KEY=你的key -- npx -y @bachstudio/seedream-mcp
+> ```
+> 或 MCP 客户端 JSON：`{"command":"npx","args":["-y","@bachstudio/seedream-mcp"],"env":{"ARK_API_KEY":"你的key","SEEDREAM_MODEL":"doubao-seedream-5-0-flash-260915"}}`
+>
+> 源码方式：`npm ci && npm run build`，再 `claude mcp add -s user seedream /path/to/seedream-mcp/run-server.sh`
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-blue.svg)](https://www.typescriptlang.org/)
@@ -127,7 +134,8 @@ http://your-host:3000/mcp
 ## 模型清单
 
 ### Seedream（图片）
-- `doubao-seedream-5-0-lite-260128`（默认）
+- `doubao-seedream-5-0-flash-260915`（默认，可用 `SEEDREAM_MODEL` 覆盖）
+- `doubao-seedream-5-0-lite-260128`
 - `doubao-seedream-5-0-260128`
 - `doubao-seedream-4-5-251128`
 - `doubao-seedream-4-0-250828`

@@ -22,7 +22,7 @@ const SUPPORTED_SEEDREAM_MODELS = [
 ] as const;
 type SeedreamModelId = typeof SUPPORTED_SEEDREAM_MODELS[number];
 
-const DEFAULT_SEEDREAM_MODEL_NAME = (process.env.SEEDREAM_MODEL || "doubao-seedream-5-0-lite-260128") as SeedreamModelId;
+const DEFAULT_SEEDREAM_MODEL_NAME = (process.env.SEEDREAM_MODEL || "doubao-seedream-5-0-flash-260915") as SeedreamModelId;
 const SEEDREAM_ENDPOINT = "https://ark.cn-beijing.volces.com/api/v3/images/generations";
 const CONTENT_GENERATION_TASKS_ENDPOINT = "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks";
 const ARK_API_KEY = process.env.ARK_API_KEY;
@@ -321,7 +321,7 @@ server.tool(
       height: z.number().int().positive()
     }).describe("生成图像宽高"),
     style: z.string().optional().describe("可选风格描述，会自动拼接到提示词中"),
-    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-lite"),
+    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-flash"),
     model_version: z.enum(["v3.1", "v4.0"]).optional().describe("兼容旧参数：v4.0会映射到doubao-seedream-4-0-250828"),
     image_urls: z.array(z.string()).optional().describe("参考图URL数组"),
     add_watermark: z.boolean().optional().describe("是否添加水印")
@@ -378,7 +378,7 @@ server.tool(
       height: z.number().int().positive()
     }).describe("生成图像宽高"),
     localPath: z.string().optional().describe("本地图片路径（与imageUrl二选一）"),
-    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-lite")
+    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-flash")
   },
   async ({ prompt, imageUrl, ratio, localPath, model }: {
     prompt?: string;
@@ -438,7 +438,7 @@ server.tool(
       })
     ).max(14).optional().describe("本地上传参考图，最多14张"),
     scale: z.number().optional().describe("兼容旧参数：Ark Seedream接口不使用该参数"),
-    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-lite"),
+    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-flash"),
     add_watermark: z.boolean().optional().describe("是否添加水印")
   },
   async ({ prompt, ratio, imgUrls, uploadFiles, scale, model, add_watermark }) => {
@@ -621,7 +621,7 @@ server.tool(
   "直接调用火山方舟 Seedream API 生成图片（Ark-only）",
   {
     prompt: z.string().describe("图片生成提示词"),
-    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-lite"),
+    model: z.enum(SUPPORTED_SEEDREAM_MODELS).optional().describe("模型ID，默认5.0-flash"),
     imgUrls: z.string().optional().describe("参考图URLs，支持JSON数组字符串或单个URL"),
     size: z.string().optional().describe("图片尺寸，如1024x1024")
   },
